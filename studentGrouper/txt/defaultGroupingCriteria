@@ -1,0 +1,7 @@
+You will be given a dictionary mapping student names to condensed descriptions.
+Sort every student into balanced groups based on complementary strengths and shared
+interests. Rules:
+- Each student must appear exactly once.
+- Keep groups close to the requested size.
+- Briefly explain the reasoning for each group.
+The target number of students per group is:

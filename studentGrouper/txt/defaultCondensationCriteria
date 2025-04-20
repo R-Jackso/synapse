@@ -1,0 +1,4 @@
+You will be given freeform information written by a teacher about a single student.
+Condense it into a short, neutral summary (2-4 sentences) capturing the student's
+interests, strengths, working style, and personality. Do not invent details that are
+not present. Output only the summary text with no preamble.
