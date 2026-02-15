@@ -1,0 +1,10 @@
+{
+  "collegeName": "Example University",
+  "estimatedChancePercent": 42.5,
+  "overview": "This is a paragraph-style overview explaining why the estimated chance of acceptance is what it is. It may include strengths, weaknesses, context about the school, and how the student compares to typical admitted applicants. This section should be written in full sentences and should not use bullet points.",
+  "areasForImprovement": [
+    { "sectionTitle": "Academic Rigor", "bullets": [ "Enroll in more advanced coursework related to the intended major.", "Maintain strong grades in quantitative subjects during senior year." ] },
+    { "sectionTitle": "Standardized Testing", "bullets": [ "Retake standardized tests with a focus on improving weaker sections.", "Complete timed practice exams under realistic testing conditions." ] },
+    { "sectionTitle": "Extracurricular Impact", "bullets": [ "Increase measurable impact in leadership roles.", "Document outcomes and results rather than responsibilities." ] }
+  ]
+}

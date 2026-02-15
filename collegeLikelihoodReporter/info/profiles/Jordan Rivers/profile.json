@@ -1,0 +1,79 @@
+{
+  "profile": {
+    "personalInformation": {
+      "name": { "first": "Jordan", "middle": "Avery", "last": "Rivers", "suffix": "" },
+      "preferredName": "Jordan",
+      "dateOfBirth": "2008-03-14",
+      "sex": "Female",
+      "genderIdentity": "Female",
+      "pronouns": "She/Her",
+      "email": "jordan.rivers@example.com",
+      "phone": "+1.555-0100",
+      "address": { "street": "100 Maplewood Lane", "city": "Riverton", "state": "CO", "zipCode": "80000", "country": "USA" },
+      "citizenship": { "countryOfCitizenship": "United States", "dualCitizenship": "", "usCitizen": "Yes", "residencyStatus": "" },
+      "demographics": { "ethnicity": "Not specified", "race": ["Prefer not to say"], "firstGenerationCollegeStudent": "No", "languagesSpoken": ["English", "Spanish"] },
+      "geographyNationality": { "placeOfBirth": { "city": "Riverton", "state": "Colorado", "country": "United States" }, "yearsLivedInUS": "16", "yearsLivedOutsideUS": "0" }
+    }
+  },
+  "family": {
+    "household": {
+      "parents": [
+        { "relation": "Mother", "name": "Sample Parent A", "livingStatus": "Alive", "educationLevel": "College", "occupation": "Teacher", "employer": "Riverton School District" },
+        { "relation": "Father", "name": "Sample Parent B", "livingStatus": "Alive", "educationLevel": "College", "occupation": "Engineer", "employer": "Example Manufacturing Co." }
+      ],
+      "siblings": [ { "name": "Sample Sibling", "age": "12", "school": "Riverton Middle School" } ]
+    }
+  },
+  "education": {
+    "currentSchool": { "highSchoolName": "Riverton Example High School", "ceebCode": "000000", "address": "1 Example Way, Riverton, CO, USA", "schoolType": "Public", "dateOfEntry": "08/2022", "graduationDate": "05/2026" },
+    "previousSchools": [],
+    "collegesAttended": [],
+    "educationInterruption": "",
+    "academicPerformance": {
+      "gpa": { "scale": "4.0", "weighted": "4.1", "unweighted": "3.8" },
+      "classRank": { "rank": "na", "classSize": "180", "weightedOrUnweighted": "Unweighted" },
+      "courses": [
+        { "year": "2022-23", "courseTitle": "English 9", "level": "Honors" },
+        { "year": "2023-24", "courseTitle": "Algebra 2", "level": "Honors" },
+        { "year": "2024-25", "courseTitle": "AP Computer Science A", "level": "AP" }
+      ]
+    },
+    "tests": {
+      "sat": { "total": 1320, "evidenceBasedReadingAndWriting": 670, "math": 650, "essay": "No" },
+      "act": { "composite": "", "english": "", "math": "", "reading": "", "science": "", "writing": "" },
+      "apScores": [ { "exam": "Computer Science A", "score": "4" } ],
+      "ibScores": [],
+      "otherTests": []
+    }
+  },
+  "activities": [
+    {
+      "activityType": "Academic", "positionLeadership": "Founder", "organizationName": "Coding Club",
+      "description": "Started a school coding club and grew it to 25 members, organizing weekly build sessions and a year-end demo night.",
+      "participationGradeLevels": ["10", "11", "12"],
+      "timingOfParticipation": { "duringSchoolYear": true, "duringSummer": false, "allYear": false },
+      "hoursPerWeek": "3", "weeksPerYear": "30", "futureParticipation": true
+    },
+    {
+      "activityType": "Athletics", "positionLeadership": "Member", "organizationName": "Cross Country",
+      "description": "Ran varsity cross country for three years and competed at the regional championship.",
+      "participationGradeLevels": ["9", "10", "11"],
+      "timingOfParticipation": { "duringSchoolYear": true, "duringSummer": false, "allYear": false },
+      "hoursPerWeek": "8", "weeksPerYear": "16", "futureParticipation": false
+    }
+  ],
+  "honors": [ { "title": "Honor Roll", "gradeLevelReceived": "9, 10, 11", "levelOfRecognition": "School", "description": "Maintained honor roll standing for three consecutive years." } ],
+  "writing": {
+    "personalEssay": { "prompt": "Describe a problem you have solved.", "draft": "", "finalVersion": "When my school's recycling program stalled, I built a small sign-up app and recruited volunteers, turning a stalled idea into a weekly routine that the student council now runs." },
+    "challengesAndCircumstances": "Balanced a part-time job with a full course load while keeping my grades up."
+  },
+  "coursesAndGrades": {
+    "reportingMethod": "Transcript / Self-Reported",
+    "courses": [ { "academicYear": "2024-25", "schoolName": "Riverton Example High School", "subject": "Computer Science", "courseTitle": "AP Computer Science A", "courseLevel": "AP", "grade": "A" } ]
+  },
+  "collegeSpecificQuestions": {
+    "disciplinaryHistory": { "schoolDiscipline": "No", "legalDiscipline": "No" },
+    "militaryStatus": "None",
+    "futurePlans": { "careerInterest": "Software Engineering", "highestDegreeYouIntendToEarn": "Master's" }
+  }
+}
