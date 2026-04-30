@@ -1,5 +1,5 @@
 """
-Synapse - Student Grouper (V2, command-line component)
+Synapse - Student Grouper (standalone component source)
 
 This program is designed to process information from teachers containing information about their students
 and use it to sort them into groups based on criteria chosen by the teacher.
@@ -14,40 +14,24 @@ from pathlib import Path
 from dotenv import load_dotenv
 import os
 import sys
-from openai import OpenAI
 import openai
-import argparse
-
 
 load_dotenv()
-
-parser = argparse.ArgumentParser()
-parser.add_argument("--groupSize", required=True, type=int)
-parser.add_argument("--classSelection", required=True, type=str)
-args = parser.parse_args()
-
-collegeId = args.collegeId
-collegeName = args.collegeName
-studentName = args.studentName
 
 # how many times the program will try to group the students before timing out
 maxRunNum = 5
 # number of students in each group
-groupSize = args.groupSize
-# which class is to be grouped
-classNum = args.classSelection
+groupSize = "2"
 # how students should be grouped
 groupingCriteriaChoice = "default"
 
-client = client = (
-    OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-)
+client = openai.OpenAI()
 grouping = True
 maxRunNumExceeded = True
 cleanResponse = ""
 condensedData = []
 BASE_DIR = Path(__file__).parent
-folderPath = BASE_DIR / "txt" / "studentData" / classNum
+folderPath = BASE_DIR / "txt" / "studentData"
 names = []
 rawData = []
 
@@ -56,7 +40,7 @@ for filename in os.listdir(folderPath):
     filePath = os.path.join(folderPath, filename)
 
     if os.path.isfile(filePath):
-        names.append(filename.removesuffix(".txt"))
+        names.append(filename.rstrip(".tx"))
 
         with open(filePath, 'r') as f:
             rawData.append(f.read())
@@ -118,18 +102,4 @@ if maxRunNumExceeded:
     print("\nError: Maximum Number of Runs Exceeded")
 
 else:
-    completionsDir = BASE_DIR / "txt" / "completions"
-    completionsDir.mkdir(parents=True, exist_ok=True)  # Ensure the directory exists
-
-    base_filename = "groupedStudents"
-    file_ext = ""
-    output_file = completionsDir / base_filename
-
-    # Find a unique filename
-    counter = 1
-    while output_file.exists():
-        output_file = completionsDir / f"{base_filename}_{counter}"
-        counter += 1
-
-    with open(str(output_file) + ".md", "w", encoding="utf-8") as file:
-        file.write(cleanResponse)
+    print(f"\n{cleanResponse}\n")

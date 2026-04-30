@@ -1,0 +1,9 @@
+# Synapse runtime dependencies
+openai
+litellm
+requests
+tiktoken
+pymupdf
+python-dotenv
+customtkinter
+pillow

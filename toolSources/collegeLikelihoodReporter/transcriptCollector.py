@@ -9,8 +9,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-print("transcript collector opened")
-
 client = (
     OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 )
@@ -33,9 +31,11 @@ with open(f"{baseDir}/info/studentProfileSchema.json") as file:
 
 for fileName in os.listdir(folder):
     doc = pymupdf.open(f"{folder}/{fileName}")  # open a document
-    for page in doc:  # iterate the document pages
-        text = page.get_text().encode("utf-8")  # get plain text (is in UTF-8)
-        content.append(text)
+    with open(f"{baseDir}/info/output.txt", "ab") as out:  # create a text output
+        for page in doc:  # iterate the document pages
+            text = page.get_text().encode("utf-8")  # get plain text (is in UTF-8)
+            out.write(text)  # write text of page
+            content.append(text)
 
 response = client.responses.create(
     model=model,
@@ -46,16 +46,5 @@ response = client.responses.create(
             "type": "json_object"}}
     )
 
-profile = json.loads(response.output_text)
-
-nameData = profile["profile"]["personalInformation"]["name"]
-first = nameData["first"]
-last = nameData["last"]
-
-studentFolder = Path(baseDir) / "info" / "profiles" / f"{first} {last}"
-studentFolder.mkdir(parents=True, exist_ok=True)
-
-with open(f"{studentFolder}/profile.json", "w") as file:
+with open(f"{baseDir}/info/studentProfile.json", "w") as file:
     file.write(response.output_text)
-
-print(json.dumps({"first": first, "last": last}))

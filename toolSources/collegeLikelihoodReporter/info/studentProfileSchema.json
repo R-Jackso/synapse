@@ -1,0 +1,64 @@
+{
+  "profile": {
+    "personalInformation": {
+      "name": { "first": "", "middle": "", "last": "", "suffix": "" },
+      "preferredName": "",
+      "dateOfBirth": "",
+      "sex": "",
+      "genderIdentity": "",
+      "pronouns": "",
+      "email": "",
+      "phone": "",
+      "address": { "street": "", "city": "", "state": "", "zipCode": "", "country": "" },
+      "citizenship": { "countryOfCitizenship": "", "dualCitizenship": "", "usCitizen": "", "residencyStatus": "" },
+      "demographics": { "ethnicity": "", "race": [], "firstGenerationCollegeStudent": "", "languagesSpoken": [] },
+      "geographyNationality": { "placeOfBirth": { "city": "", "state": "", "country": "" }, "yearsLivedInUS": "", "yearsLivedOutsideUS": "" }
+    }
+  },
+  "family": {
+    "household": {
+      "parents": [
+        { "relation": "Mother", "name": "", "livingStatus": "", "educationLevel": "", "occupation": "", "employer": "" },
+        { "relation": "Father", "name": "", "livingStatus": "", "educationLevel": "", "occupation": "", "employer": "" }
+      ],
+      "siblings": [ { "name": "", "age": "", "school": "" } ]
+    }
+  },
+  "education": {
+    "currentSchool": { "highSchoolName": "", "ceebCode": "", "address": "", "schoolType": "", "dateOfEntry": "", "graduationDate": "" },
+    "previousSchools": [ { "schoolName": "", "datesAttended": "" } ],
+    "collegesAttended": [ { "collegeName": "", "datesAttended": "", "creditsEarned": "" } ],
+    "educationInterruption": "",
+    "academicPerformance": {
+      "gpa": { "scale": "", "weighted": "", "unweighted": "" },
+      "classRank": { "rank": "", "classSize": "", "weightedOrUnweighted": "" },
+      "courses": [ { "year": "", "courseTitle": "", "level": "" } ]
+    },
+    "tests": {
+      "sat": { "total": "", "evidenceBasedReadingAndWriting": "", "math": "", "essay": "" },
+      "act": { "composite": "", "english": "", "math": "", "reading": "", "science": "", "writing": "" },
+      "apScores": [ { "exam": "", "score": "" } ],
+      "ibScores": [ { "exam": "", "score": "" } ],
+      "otherTests": []
+    }
+  },
+  "activities": [
+    {
+      "activityType": "", "positionLeadership": "", "organizationName": "", "description": "",
+      "participationGradeLevels": [],
+      "timingOfParticipation": { "duringSchoolYear": false, "duringSummer": false, "allYear": false },
+      "hoursPerWeek": "", "weeksPerYear": "", "futureParticipation": false
+    }
+  ],
+  "honors": [ { "title": "", "gradeLevelReceived": "", "levelOfRecognition": "School/State/National/International", "description": "" } ],
+  "writing": { "personalEssay": { "prompt": "", "draft": "", "finalVersion": "" }, "challengesAndCircumstances": "" },
+  "coursesAndGrades": {
+    "reportingMethod": "Transcript / Self-Reported",
+    "courses": [ { "academicYear": "", "schoolName": "", "subject": "", "courseTitle": "", "courseLevel": "AP/IB/Honors/College Prep", "grade": "" } ]
+  },
+  "collegeSpecificQuestions": {
+    "disciplinaryHistory": { "schoolDiscipline": "", "legalDiscipline": "" },
+    "militaryStatus": "",
+    "futurePlans": { "careerInterest": "", "highestDegreeYouIntendToEarn": "" }
+  }
+}

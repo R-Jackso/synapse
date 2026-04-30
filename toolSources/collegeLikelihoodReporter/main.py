@@ -3,24 +3,19 @@ import os
 import tiktoken
 import json
 from openai import OpenAI
-import argparse
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
-# TODO
+# TO ADD
 # Token Limiters so it never hits the context window cap
-parser = argparse.ArgumentParser()
-parser.add_argument("--collegeId", required=True, type=int)
-parser.add_argument("--collegeName", required=True, type=str)
-parser.add_argument("--studentName", required=True, type=str)
-args = parser.parse_args()
+# Check to see if the college exists before doing all the stuff
+collegeName = "Florida State University"
+testMode = True
 
-collegeId = args.collegeId
-collegeName = args.collegeName
-studentName = args.studentName
-testMode = False
+def tokenCount(text):
+    return len(tiktoken.encoding_for_model(textModel).encode(text))
 
 def jsonCleaner(data):
     if isinstance(data, dict):
@@ -59,38 +54,13 @@ def cleanAverage(list):
 scorecardURL = (
     f"https://api.data.gov/ed/collegescorecard/v1/schools?"
     f"api_key={os.environ.get('SCORECARD_API_KEY')}"
-    f"&id={collegeId}")
+    f"&school.name={collegeName}")
 scoreGenerationInstructions = (
     "You will be given a student transcript and relevent metrics for their selected college. You will generate a score representing how likely it is for the student to be accepted at that school as a percentage, but omit the percentage sign. Generate one number and nothing else."
 )
-reportGenerationInstructions = """
-Return ONLY valid JSON. Do not include markdown, explanations, or extra keys.
-
-Use this exact top-level structure and key names:
-
-1) collegeName
-Type: string
-Meaning: the full official college name.
-
-2) estimatedChancePercent
-Type: number from 0 to 100
-Meaning: the estimated chance of acceptance as a percent number. Do NOT include the percent sign.
-
-3) overview
-Type: string
-Format: paragraph style
-Meaning: 1 to 3 paragraphs explaining why the estimate is what it is. Include both strengths and constraints. No bullet points here.
-
-4) areasForImprovement
-Type: array of sections
-Format: bullet style with subsections
-Meaning: each section is an object with:
- - sectionTitle (string, title style)
- - bullets (array of strings)
-Bullets should be action-oriented and start with a verb when possible. Keep each bullet to one sentence.
-
-Output must be parseable JSON and match these keys exactly.
-"""
+reportGenerationInstructions = (
+    "You will be given a number representing the percent chance a student being admitted to a given college. You will justify this score in a short report. The format is as follows: \n[College Name] -- Estimated Chance of Admittance: [score]% \nOverview: \n[overview of why the student recieved the score they did] \nAreas for Improvement: \n[ways to improve their score based on their transcript]"
+)
 client = (
     OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 )
@@ -99,12 +69,8 @@ aiLowModel = "gpt-5-nano"
 aiHighModel = "gpt-5"
 baseDir = os.path.dirname(os.path.abspath(__file__))
 cleanScorecard = jsonCleaner(requests.get(scorecardURL).json())
-collegeDataMin = json.dumps(cleanScorecard, separators=(",", ":"))
 
-with open(f"{baseDir}/info/likelihoodReportSchema.json") as file:
-    targetSchema = json.load(file)
-
-with open(f"{baseDir}/info/profiles/{studentName}/profile.json") as file:
+with open(f"{baseDir}/info/studentProfile.json") as file:
     studentTranscript = file.read()
 
 if testMode:
@@ -126,7 +92,7 @@ if testMode:
         errorLog += "Student Transcript Error"
 
     try:
-        print(collegeDataMin)
+        print(json.dumps(cleanScorecard, separators=(",", ":")))
     except:
         errorLog += "Scorecard Error"
 
@@ -140,7 +106,7 @@ else:
     for i in range(certainty):
         generatedScore = client.responses.create(
             model=aiLowModel,
-            input=f"~Instructions: {scoreGenerationInstructions}~ ~Transcript: {studentTranscript}~ ~College Data: {collegeDataMin}",
+            input=f"~Instructions: {scoreGenerationInstructions}~ ~Transcript: {studentTranscript}~ ~College Data: {json.dumps(cleanScorecard, separators=(',', ':'))}",
             reasoning={ "effort": "low" },
             text={ "verbosity": "low" },
         )
@@ -150,10 +116,10 @@ else:
 
     generatedReport = client.responses.create(
         model=aiHighModel,
-        input=f"~Instructions: {reportGenerationInstructions}~ ~Example: {targetSchema}~ ~College: {collegeName}~ ~Student Transcript: {studentTranscript}~ ~Score: {likelyhoodScore}~",
+        input=f"~Instructions: {reportGenerationInstructions}~ ~College: {collegeName}~ ~Student Transcript: {studentTranscript}~ ~Score: {likelyhoodScore}~",
         reasoning={"effort": "high"},
-        text={"verbosity": "high", "format": {"type": "json_object"}}
+        text={"verbosity": "high"},
     ).output_text
 
-with open(f"{baseDir}/info/profiles/{studentName}/{collegeName} Report.json", "w", encoding="utf-8") as file:
+with open(f"{baseDir}/info/completions/{collegeName} Results.md", "w", encoding="utf-8") as file:
     file.write(generatedReport)
