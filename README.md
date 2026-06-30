@@ -1,3 +1,9 @@
+# Purpose
+
+A note on this project. Synapse was built over my junior and senior years of high school, for a two-year program that replaces the traditional capstone and pairs a substantial research component with a deliverable that goes on public display. I started it soon after ChatGPT first became widely available, and many of the ethical questions now associated with generative AI only came into focus after I had already committed to the work. This product does not represent my views on how AI should be used or developed. It documents my effort and my growth as a developer, and I am proud of what it taught me.
+
+---
+
 # Synapse
 
 Synapse is a desktop suite of AI tools for teachers, built by [Oliver Rich-Jackson](mailto:10Oliver28@gmail.com) under Synapse AI Applications. The goal is simple: take the repetitive, time-eating parts of a teacher's job and hand them to a language model, so teachers can spend their time teaching.
